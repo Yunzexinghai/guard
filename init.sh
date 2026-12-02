@@ -57,7 +57,7 @@ EOF
 
 else
     echo ">> 探测到系统为原生纯净环境，启动 iptables 物理刻录模式..."
-    apt install -y iptables-persistent ipset-persistent > /dev/null 2>&1
+    DEBIAN_FRONTEND=readline apt install -y iptables-persistent ipset-persistent
 
     # 大扫除，防止规则反复堆叠
     iptables -D INPUT -i lo -j ACCEPT 2>/dev/null
